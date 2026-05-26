@@ -31,7 +31,7 @@ const AddressSchema = new mongoose.Schema({
   country: {
     type: String,
     required: false,
-    default: "USA",
+    default: "India",
   },
   latitude: {
     type: Number,

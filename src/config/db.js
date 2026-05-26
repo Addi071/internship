@@ -1,10 +1,11 @@
 const mongoose = require("mongoose");
 require("dotenv").config();
 
-const uri =
-  process.env.MONGODB_URI ||
-  "mongodb+srv://myfinancesafe:Szaid008@paratha-app.m0pkdab.mongodb.net/?retryWrites=true&w=majority&appName=Paratha-App";
+// const uri =
+//   process.env.MONGODB_URI ||
+//   "mongodb+srv://myfinancesafe:Szaid008@paratha-app.m0pkdab.mongodb.net/?retryWrites=true&w=majority&appName=Paratha-App";
 
+const uri = "mongodb://127.0.0.1:27017/foodorder";
 const connectDB = async () => {
   try {
     await mongoose.connect(uri);

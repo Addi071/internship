@@ -18,7 +18,7 @@ exports.addAddress = async (req, res) => {
 
   try {
     // Validate required fields
-    if (!street || !city || !state || !zip || !latitude || !longitude) {
+    if (!street || !city || !state || !zip ) {
       return res.status(400).json({
         msg: "Please provide street, city, state, zip, latitude, and longitude",
       });
@@ -47,12 +47,13 @@ exports.addAddress = async (req, res) => {
       city,
       state,
       zip,
-      country: country || "USA",
+      country: country || "India",
       latitude,
       longitude,
       isDefault: isDefault || false,
     });
 
+    console.log("Saving address: ", req.body);
     await address.save();
 
     res.status(201).json({
@@ -198,7 +199,7 @@ exports.deleteAddress = async (req, res) => {
       return res.status(404).json({ msg: "Address not found" });
     }
 
-    await Address.findByIdAndRemove(req.params.id);
+    await Address.findByIdAndDelete(req.params.id);
 
     res.json({ msg: "Address removed successfully" });
   } catch (err) {

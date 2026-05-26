@@ -4,13 +4,21 @@ const Order = require("../models/Order");
 // @desc    Place a new order
 // @access  Private
 exports.placeOrder = async (req, res) => {
+
+  if (!req.body) {
+
+  return res.status(400).json({
+    msg: "Request body missing"
+  });
+}
   const { items, business, deliveryAddress, totalPrice } = req.body;
 
   try {
+    console.log(req.body)
     const newOrder = new Order({
       customer: req.user.id,
       items,
-      business,
+      // business,
       deliveryAddress,
       totalPrice,
     });

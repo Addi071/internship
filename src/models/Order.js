@@ -6,18 +6,21 @@ const OrderSchema = new mongoose.Schema({
     ref: "User",
   },
   business: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "Business",
+    // type: mongoose.Schema.Types.ObjectId,
+    type: String, // Store business name for simplicity
+    // ref: "Business",
   },
   deliveryPartner: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "DeliveryPartner",
+    // type: mongoose.Schema.Types.ObjectId,
+    type: String, // Store delivery partner name for simplicity
+    // ref: "DeliveryPartner",
   },
   items: [
     {
       product: {
-        type: mongoose.Schema.Types.ObjectId,
+        // type: mongoose.Schema.Types.ObjectId,
         ref: "Product",
+        type: String, // Store product name for simplicity
       },
       quantity: {
         type: Number,
